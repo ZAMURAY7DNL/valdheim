@@ -49,17 +49,17 @@
 #menuEdificio .bn {
   position: absolute;
   left: 0;
-  bottom: calc(var(--tam-boton, 104px) * .12);
+  bottom: calc(var(--tam-placa, 104px) * .12);
   transform: translateX(-50%);
   display: flex;
-  gap: calc(var(--tam-boton, 104px) * .13);
+  gap: calc(var(--tam-placa, 104px) * .13);
   align-items: baseline;
-  padding: calc(var(--tam-boton, 104px) * .11) calc(var(--tam-boton, 104px) * .46);
+  padding: calc(var(--tam-placa, 104px) * .11) calc(var(--tam-placa, 104px) * .46);
   white-space: nowrap;
   pointer-events: auto;
   font-family: var(--ed-tit);
   font-weight: 700;
-  font-size: calc(var(--tam-boton, 104px) * .3);
+  font-size: calc(var(--tam-placa, 104px) * .3);
   color: #fff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, .65);
   background: linear-gradient(#17456a, #0d2a47);
@@ -67,7 +67,7 @@
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
 }
 #menuEdificio .bn em {
-  font: 700 calc(var(--tam-boton, 104px) * .22) Georgia, serif;
+  font: 700 calc(var(--tam-placa, 104px) * .22) Georgia, serif;
   font-style: normal;
   color: var(--ed-oro);
 }
@@ -1358,5 +1358,46 @@
   left:var(--arte-centro);
 }
 #ciudad-isometrica .parcela-ciudad[data-arte-visible] > #barraColocacion {
-  --tam-boton:var(--tam-boton-visual);
+  --tam-boton:100px;
+  transform:translateX(-50%) scale(var(--escala-botones-visual,1));
+  transform-origin:center top;
+  transition:transform 110ms ease-out;
+}
+
+/* Mantener el pictograma proporcional al circulo ampliado. */
+#menuEdificio .accion-edificio-icono > img {width:62%;height:62%;object-fit:contain;pointer-events:none}
+
+/* Ocultar la etiqueta de suelo cuando se muestra el titulo superior. */
+#ciudad-isometrica .parcela-ciudad[data-edificio="muralla"][data-arte-visible].seleccionado .parcela-etiqueta {
+  visibility:hidden;
+}
+
+/* El ancla se actualiza en el mismo repintado que el edificio, sin
+   transicion de posicion. Solo la escala se suaviza en el compositor.
+   Los grupos conservan geometria fija, sin animar ancho ni alto. */
+#menuEdificio.menu-edificio {left:0;top:0}
+#menuEdificio .bn {
+  --tam-placa:100px;
+  left:var(--ancla-x,0px);top:var(--ancla-titulo-y,0px);bottom:auto;
+  transform:translate(-50%,-100%) scale(var(--escala-placa,1));
+  transform-origin:center bottom;
+  transition:transform 50ms ease-out;
+}
+#menuEdificio .menu-edificio-flotante {
+  --tam-boton:100px;
+  left:var(--ancla-x,0px);top:var(--ancla-acciones-y,0px);gap:4.5px;
+  transform:translateX(-50%) scale(var(--escala-acciones,1));
+  transform-origin:center top;
+  transition:transform 50ms ease-out;
+}
+#menuEdificio.ancla-directa .bn,
+#menuEdificio.ancla-directa .menu-edificio-flotante {transition:none!important}
+#menuEdificio #menuEdificioAcciones button.accion-edificio {
+  width:100px;min-width:100px;height:100px;
+  flex:0 0 100px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #ciudad-isometrica .parcela-ciudad[data-arte-visible] > #barraColocacion {
+    transition:none;
+  }
 }
